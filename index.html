@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gender Reveal RSVP - Baby Patel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #f3e5f5 50%, #fce4ec 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #a8d8ea 0%, #d4a5d9 50%, #f5b5c8 100%);
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #7c4dff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .header h1 span {
+            color: #ec407a;
+        }
+
+        .header p {
+            font-size: 1.5rem;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* Event Details */
+        .event-details {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            flex-wrap: wrap;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .detail-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-text label {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999;
+            font-weight: bold;
+        }
+
+        .detail-text p {
+            font-weight: bold;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 50px 40px;
+        }
+
+        .form-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999;
+            font-weight: bold;
+            margin-bottom: 8px;
+            margin-left: 5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            font-size: 1rem;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #d4a5d9;
+            background: white;
+        }
+
+        .form-group input::placeholder {
+            color: #bbb;
+        }
+
+        /* Team Selection */
+        .team-selection {
+            margin: 40px 0;
+        }
+
+        .team-selection > label {
+            display: block;
+            text-align: center;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .team-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .team-btn {
+            padding: 30px 20px;
+            border: 3px solid #f0f0f0;
+            border-radius: 25px;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .team-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .team-btn.boy:hover,
+        .team-btn.boy.selected {
+            border-color: #42a5f5;
+            background: #e3f2fd;
+        }
+
+        .team-btn.girl:hover,
+        .team-btn.girl.selected {
+            border-color: #ec407a;
+            background: #fce4ec;
+        }
+
+        .team-btn .icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .team-btn .text {
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+        }
+
+        .team-btn.boy.selected .text {
+            color: #1976d2;
+        }
+
+        .team-btn.girl.selected .text {
+            color: #c2185b;
+        }
+
+        .team-btn input {
+            display: none;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #e8f5e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 40px;
+        }
+
+        .success-message h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .success-message p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .team-badge {
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .team-badge.boy {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .team-badge.girl {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+
+        .reset-btn {
+            margin-top: 30px;
+            background: none;
+            border: none;
+            color: #999;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .reset-btn:hover {
+            color: #666;
+        }
+
+        /* Admin Link */
+        .admin-link {
+            text-align: center;
+            padding: 20px;
+            opacity: 0.3;
+            transition: opacity 0.3s;
+        }
+
+        .admin-link:hover {
+            opacity: 1;
+        }
+
+        .admin-link button {
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto;
+        }
+
+        .admin-link button:hover {
+            color: #666;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            margin-top: 30px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .admin-panel.show {
+            display: block;
+        }
+
+        /* Login Form */
+        .login-section {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .login-section .lock-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .login-section h3 {
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .login-form {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .login-form input:focus {
+            border-color: #d4a5d9;
+        }
+
+        .login-form button {
+            width: 100%;
+            padding: 15px;
+            background: #7c4dff;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .login-form button:hover {
+            background: #651fff;
+        }
+
+        .login-error {
+            color: #f44336;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        /* Data Section */
+        .data-section {
+            display: none;
+            padding: 40px;
+        }
+
+        .data-section.show {
+            display: block;
+        }
+
+        .data-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .data-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        .data-header h3 .unlock-icon {
+            color: #4caf50;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-box.boy {
+            background: #e3f2fd;
+            color: #1976d2;
+            border: 1px solid #bbdefb;
+        }
+
+        .stat-box.girl {
+            background: #fce4ec;
+            color: #c2185b;
+            border: 1px solid #f8bbd9;
+        }
+
+        .stat-box.total {
+            background: #f3e5f5;
+            color: #7b1fa2;
+            border: 1px solid #e1bee7;
+        }
+
+        .export-btn {
+            padding: 12px 25px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .export-btn:hover {
+            background: #388e3c;
+            transform: translateY(-2px);
+        }
+
+        /* Data Table */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+            font-weight: bold;
+        }
+
+        .data-table tr:hover {
+            background: #fafafa;
+        }
+
+        .data-table td {
+            color: #333;
+        }
+
+        .team-tag {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .team-tag.boy {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .team-tag.girl {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ddd;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 5px;
+            transition: color 0.3s;
+        }
+
+        .delete-btn:hover {
+            color: #f44336;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 60px 40px;
+            color: #999;
+            font-style: italic;
+        }
+
+        .lock-btn {
+            margin-top: 30px;
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lock-btn:hover {
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .header p {
+                font-size: 1.2rem;
+            }
+
+            .event-details {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+
+            .form-section {
+                padding: 30px 20px;
+            }
+
+            .team-btn {
+                padding: 20px 15px;
+            }
+
+            .team-btn .icon {
+                font-size: 2rem;
+            }
+
+            .data-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .stats {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .data-section {
+                padding: 25px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="badge">✨ You're Invited ✨</div>
+            <h1>He or <span>She?</span></h1>
+            <p>What will Baby Patel be?</p>
+        </div>
+
+        <!-- Event Details -->
+        <div class="event-details">
+            <div class="detail-item">
+                <div class="detail-icon">📅</div>
+                <div class="detail-text">
+                    <label>Date</label>
+                    <p>Sunday, June 21, 2026</p>
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-icon">🕐</div>
+                <div class="detail-text">
+                    <label>Time</label>
+                    <p>3:00 PM - 6:00 PM</p>
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-icon">📍</div>
+                <div class="detail-text">
+                    <label>Place</label>
+                    <p>Cainsville Community Centre</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section" id="formSection">
+            <h2>Kindly RSVP</h2>
+            
+            <form id="rsvpForm">
+                <div class="form-group">
+                    <label>Your Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" placeholder="(555) 000-0000" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Guests</label>
+                    <select id="guests" required>
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                        <option value="5">5 People</option>
+                        <option value="0">Sorry, Can't Make It</option>
+                    </select>
+                </div>
+
+                <div class="team-selection">
+                    <label>Cast Your Vote</label>
+                    <div class="team-buttons">
+                        <label class="team-btn boy" id="teamBoy">
+                            <input type="radio" name="team" value="boy" required>
+                            <div class="icon">👶💙</div>
+                            <div class="text">Team Boy</div>
+                        </label>
+                        <label class="team-btn girl" id="teamGirl">
+                            <input type="radio" name="team" value="girl" required>
+                            <div class="icon">👶💖</div>
+                            <div class="text">Team Girl</div>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">Submit My RSVP</button>
+            </form>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">✓</div>
+            <h2>You're In!</h2>
+            <p>Thank you, <span id="successName"></span>! Your response has been recorded.</p>
+            <div class="team-badge" id="successTeam"></div>
+            <br>
+            <button class="reset-btn" onclick="resetForm()">Add Another Guest</button>
+        </div>
+
+        <!-- Admin Link (Hidden at bottom) -->
+        <div class="admin-link">
+            <button onclick="toggleAdminPanel()">
+                🔐 Host Portal
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Panel (Separate, Hidden by Default) -->
+    <div class="admin-panel" id="adminPanel">
+        
+        <!-- Login Section -->
+        <div class="login-section" id="loginSection">
+            <div class="lock-icon">🔒</div>
+            <h3>Enter Password to View Guest List</h3>
+            <form class="login-form" id="loginForm">
+                <input type="password" id="passwordInput" placeholder="Enter password" required>
+                <button type="submit">Unlock</button>
+                <p class="login-error" id="loginError">Incorrect password. Try again.</p>
+            </form>
+        </div>
+
+        <!-- Data Section (Hidden until authenticated) -->
+        <div class="data-section" id="dataSection">
+            <div class="data-header">
+                <h3><span class="unlock-icon">🔓</span> Guest List (<span id="totalCount">0</span>)</h3>
+                <div class="stats" id="stats"></div>
+            </div>
+
+            <button class="export-btn" onclick="exportToExcel()">
+                📥 Export to Excel
+            </button>
+
+            <div class="table-container">
+                <div id="dataDisplay"></div>
+            </div>
+
+            <button class="lock-btn" onclick="lockPanel()">
+                🔒 Lock & Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        const ADMIN_PASSWORD = "Jigi@2704";
+
+        // ============================================
+        // DATA STORAGE
+        // ============================================
+        let rsvps = JSON.parse(localStorage.getItem('genderRevealRSVPs')) || [];
+        let isAuthenticated = false;
+
+        // ============================================
+        // TEAM SELECTION
+        // ============================================
+        const teamBoy = document.getElementById('teamBoy');
+        const teamGirl = document.getElementById('teamGirl');
+
+        teamBoy.addEventListener('click', function() {
+            teamBoy.classList.add('selected');
+            teamGirl.classList.remove('selected');
+        });
+
+        teamGirl.addEventListener('click', function() {
+            teamGirl.classList.add('selected');
+            teamBoy.classList.remove('selected');
+        });
+
+        // ============================================
+        // FORM SUBMISSION
+        // ============================================
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const guests = document.getElementById('guests').value;
+            const team = document.querySelector('input[name="team"]:checked');
+
+            if (!team) {
+                alert('Please choose Team Boy or Team Girl!');
+                return;
+            }
+
+            // Create RSVP object
+            const rsvp = {
+                id: Date.now(),
+                name: name,
+                phone: phone,
+                guests: guests,
+                team: team.value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Save to array and localStorage
+            rsvps.push(rsvp);
+            localStorage.setItem('genderRevealRSVPs', JSON.stringify(rsvps));
+
+            // Show success message
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('successMessage').classList.add('show');
+            document.getElementById('successName').textContent = name;
+            
+            const teamBadge = document.getElementById('successTeam');
+            teamBadge.textContent = team.value === 'boy' ? 'Team Boy 💙' : 'Team Girl 💖';
+            teamBadge.className = 'team-badge ' + team.value;
+        });
+
+        // ============================================
+        // RESET FORM
+        // ============================================
+        function resetForm() {
+            document.getElementById('rsvpForm').reset();
+            document.getElementById('formSection').style.display = 'block';
+            document.getElementById('successMessage').classList.remove('show');
+            teamBoy.classList.remove('selected');
+            teamGirl.classList.remove('selected');
+        }
+
+        // ============================================
+        // ADMIN PANEL TOGGLE
+        // ============================================
+        function toggleAdminPanel() {
+            const adminPanel = document.getElementById('adminPanel');
+            if (adminPanel.classList.contains('show')) {
+                adminPanel.classList.remove('show');
+            } else {
+                adminPanel.classList.add('show');
+                if (!isAuthenticated) {
+                    document.getElementById('loginSection').style.display = 'block';
+                    document.getElementById('dataSection').classList.remove('show');
+                }
+            }
+        }
+
+        // ============================================
+        // PASSWORD LOGIN
+        // ============================================
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('passwordInput').value;
+            
+            if (password === ADMIN_PASSWORD) {
+                isAuthenticated = true;
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('dataSection').classList.add('show');
+                document.getElementById('loginError').classList.remove('show');
+                document.getElementById('passwordInput').value = '';
+                updateDataDisplay();
+            } else {
+                document.getElementById('loginError').classList.add('show');
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+            }
+        });
+
+        // ============================================
+        // LOCK PANEL
+        // ============================================
+        function lockPanel() {
+            isAuthenticated = false;
+            document.getElementById('adminPanel').classList.remove('show');
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('dataSection').classList.remove('show');
+        }
+
+        // ============================================
+        // UPDATE DATA DISPLAY
+        // ============================================
+        function updateDataDisplay() {
+            const dataDisplay = document.getElementById('dataDisplay');
+            const stats = document.getElementById('stats');
+            const totalCount = document.getElementById('totalCount');
+
+            // Refresh data from localStorage
+            rsvps = JSON.parse(localStorage.getItem('genderRevealRSVPs')) || [];
+
+            totalCount.textContent = rsvps.length;
+
+            if (rsvps.length === 0) {
+                dataDisplay.innerHTML = '<div class="no-data">No RSVPs yet. Share the link with your guests!</div>';
+                stats.innerHTML = '';
+                return;
+            }
+
+            // Calculate stats
+            const boyVotes = rsvps.filter(r => r.team === 'boy').length;
+            const girlVotes = rsvps.filter(r => r.team === 'girl').length;
+            const totalGuests = rsvps.reduce((sum, r) => sum + parseInt(r.guests), 0);
+
+            stats.innerHTML = `
+                <div class="stat-box boy">💙 Boy: ${boyVotes}</div>
+                <div class="stat-box girl">💖 Girl: ${girlVotes}</div>
+                <div class="stat-box total">👥 Guests: ${totalGuests}</div>
+            `;
+
+            // Build table
+            let tableHTML = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Guests</th>
+                            <th>Team</th>
+                            <th>Submitted</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            rsvps.forEach(rsvp => {
+                const date = new Date(rsvp.timestamp).toLocaleDateString();
+                const time = new Date(rsvp.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                tableHTML += `
+                    <tr>
+                        <td><strong>${escapeHtml(rsvp.name)}</strong></td>
+                        <td>${escapeHtml(rsvp.phone)}</td>
+                        <td>${rsvp.guests}</td>
+                        <td><span class="team-tag ${rsvp.team}">${rsvp.team}</span></td>
+                        <td>${date} ${time}</td>
+                        <td><button class="delete-btn" onclick="deleteRSVP(${rsvp.id})" title="Delete">🗑️</button></td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += '</tbody></table>';
+            dataDisplay.innerHTML = tableHTML;
+        }
+
+        // ============================================
+        // ESCAPE HTML (Security)
+        // ============================================
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ============================================
+        // DELETE RSVP
+        // ============================================
+        function deleteRSVP(id) {
+            if (confirm('Remove this RSVP?')) {
+                rsvps = rsvps.filter(r => r.id !== id);
+                localStorage.setItem('genderRevealRSVPs', JSON.stringify(rsvps));
+                updateDataDisplay();
+            }
+        }
+
+        // ============================================
+        // EXPORT TO EXCEL (CSV)
+        // ============================================
+        function exportToExcel() {
+            if (rsvps.length === 0) {
+                alert('No data to export!');
+                return;
+            }
+
+            // CSV headers
+            const headers = ['Name', 'Phone', 'Number of Guests', 'Team', 'Submitted Date', 'Submitted Time'];
+            
+            // CSV rows
+            const rows = rsvps.map(rsvp => {
+                const date = new Date(rsvp.timestamp);
+                return [
+                    `"${rsvp.name.replace(/"/g, '""')}"`,
+                    `"${rsvp.phone.replace(/"/g, '""')}"`,
+                    rsvp.guests,
+                    `"${rsvp.team}"`,
+                    `"${date.toLocaleDateString()}"`,
+                    `"${date.toLocaleTimeString()}"`
+                ];
+            });
+
+            // Combine headers and rows
+            const csvContent = [
+                headers.join(','),
+                ...rows.map(row => row.join(','))
+            ].join('\n');
+
+            // Create and trigger download
+            const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const fileName = `Gender_Reveal_RSVPs_${new Date().toISOString().split('T')[0]}.csv`;
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', fileName);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
